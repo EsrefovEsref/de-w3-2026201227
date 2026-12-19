@@ -1,0 +1,21 @@
+# Python mühiti
+.venv/
+__pycache__/
+*.pyc
+
+# Baza faylları (load.py ilə yenidən yaranır)
+*.duckdb
+*.duckdb.wal
+*.db
+*.sqlite
+
+# Generasiya olunan data (python gen_w3.py <ID> ilə yenidən yaranır)
+onlayn_kurs_*.csv
+
+# Redaktor və sistem faylları
+.vscode/
+.idea/
+.DS_Store
+
+# Gizli məlumatlar
+.env
