@@ -1,0 +1,33 @@
+[('w3_injection_test', 'main', 'dim_branch', ['branch_key', 'branch'], ['INTEGER', 'VARCHAR'], False), ('w3_injection_test', 'main', 'dim_date', ['date_key', 'full_date', 'year', 'month', 'day'], ['INTEGER', 'DATE', 'INTEGER', 'INTEGER', 'INTEGER'], False), ('w3_injection_test', 'main', 'dim_item', ['item_key', 'item_id', 'title', 'category', 'price'], ['INTEGER', 'INTEGER', 'VARCHAR', 'VARCHAR', 'DECIMAL(10,2)'], False), ('w3_injection_test', 'main', 'dim_person', ['person_key', 'person_id', 'name', 'branch', 'plan', 'valid_from', 'valid_to', 'is_current'], ['INTEGER', 'INTEGER', 'VARCHAR', 'VARCHAR', 'VARCHAR', 'DATE', 'DATE', 'BOOLEAN'], False), ('w3_injection_test', 'main', 'fact_events', ['event_id', 'person_key', 'item_key', 'branch_key', 'date_key', 'quantity', 'amount'], ['INTEGER', 'INTEGER', 'INTEGER', 'INTEGER', 'INTEGER', 'INTEGER', 'DECIMAL(12,2)'], False)]
+dim_person-da cəmi 865 sətir var
+
+=== 1) ZƏİF funksiya (sətir birləşdirmə) ===
+-> Normal giriş: 'Yasamal'
+   İşləyən SQL: SELECT person_id, name, branch FROM dim_person WHERE branch = 'Yasamal'
+   Sətir sayı: 287
+    (4, 'tələbə_4', 'Yasamal')
+    (6, 'tələbə_6', 'Yasamal')
+    (7, 'tələbə_7', 'Yasamal')
+-> Hücum 1 (həmişə doğru şərt): "x' OR '1'='1"
+   İşləyən SQL: SELECT person_id, name, branch FROM dim_person WHERE branch = 'x' OR '1'='1'
+   Sətir sayı: 865
+    (1, 'tələbə_1', 'Nərimanov')
+    (2, 'tələbə_2', 'Nərimanov')
+    (3, 'tələbə_3', 'Nəsimi')
+-> Hücum 2 (başqa cədvəlin datası): "x' UNION SELECT item_id, title, category FROM dim_item --"
+   İşləyən SQL: SELECT person_id, name, branch FROM dim_person WHERE branch = 'x' UNION SELECT item_id, title, category FROM dim_item --'
+   Sətir sayı: 300
+    (32, 'kurs_32', 'C')
+    (35, 'kurs_35', 'A')
+    (44, 'kurs_44', 'A')
+
+=== 2) DÜZƏLDİLMİŞ funksiya (parametrli sorğu) ===
+-> Normal giriş: 'Yasamal'
+   Sətir sayı: 287
+    (4, 'tələbə_4', 'Yasamal')
+    (6, 'tələbə_6', 'Yasamal')
+    (7, 'tələbə_7', 'Yasamal')
+-> Hücum 1 (həmişə doğru şərt): "x' OR '1'='1"
+   Sətir sayı: 0
+-> Hücum 2 (başqa cədvəlin datası): "x' UNION SELECT item_id, title, category FROM dim_item --"
+   Sətir sayı: 0
