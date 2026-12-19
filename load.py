@@ -28,10 +28,13 @@ def read_data():
 
 
 def reset_tables(conn):
-    # FK sırası: əvvəl fakt, sonra ölçülər (adlar sabit siyahıdandır)
+    # FK sırası: əvvəl fakt, sonra ölçülər
     for t in ["fact_events", "dim_person", "dim_item", "dim_branch", "dim_date"]:
-        conn.execute(text(f"DELETE FROM {t}"))
-
+        conn.execute(text(f"DROP TABLE IF EXISTS {t}"))
+    with open("schema.sql", encoding="utf-8") as f:
+        for stmt in f.read().split(";"):
+            if stmt.strip():
+                conn.execute(text(stmt))
 
 def load_dim_date(conn, events, changes):
     d_min = min(events["event_date"].min(), changes["changed_at"].min())
